@@ -87,6 +87,10 @@
   .btn.primary span.arw{color:#000}
   .btn.primary:hover{background:#FFD84D;border-color:#FFD84D}
 
+  .hint{display:none;margin:-2px 0 0;padding:0 4px;font-size:13.5px;
+    line-height:1.4;color:var(--dim)}
+  .hint.show{display:block}
+
   /* ---- in-app browser warning ---- */
   .inapp{display:none;margin:0 0 22px;padding:16px 18px;border-radius:12px;
     background:var(--card);border-left:5px solid var(--gold);
@@ -95,10 +99,10 @@
   .inapp b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;
     font-weight:800;font-size:17px;margin-bottom:6px;color:var(--gold)}
   .inapp .how{margin:10px 0 0;color:var(--dim);font-size:14px}
-  .copy{margin-top:12px;width:100%;padding:13px;border-radius:11px;border:0;
-    background:var(--gold);color:#000;font-family:inherit;font-weight:600;
-    font-size:15px;cursor:pointer}
-  .copy:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+  .open{display:block;margin-top:13px;width:100%;padding:14px;border-radius:11px;
+    border:0;background:var(--gold);color:#000;font-family:inherit;font-weight:600;
+    font-size:15px;cursor:pointer;text-align:center;text-decoration:none}
+  .open:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 
   .note{
     margin-top:26px;padding:15px 17px;background:var(--card);border-radius:12px;
@@ -133,28 +137,26 @@
   <div class="inapp" id="inapp">
     <b>Nyisd meg böngészőben</b>
     A Messengerbe épített böngésző nem tudja átadni az eseményt a naptárnak.
+    <a class="open" id="openExt" href="#">Megnyitás böngészőben</a>
     <p class="how" id="how"></p>
-    <button class="copy" id="copy" type="button">Link másolása</button>
   </div>
 
   <p class="prompt">Válaszd ki, hova kerüljön:</p>
 
-  <div class="btns">
-    <a class="btn primary" id="ics" href="step-aeropik-2026-09-12.ics" download>
-      Telefon naptára (iPhone / Android) <span class="arw">↓</span>
-    </a>
-    <a class="btn" id="gcal" target="_blank" rel="noopener">
-      Google Naptár <span class="arw">↗</span>
+  <div class="btns" id="btns">
+    <a class="btn primary" id="gcal" target="_blank" rel="noopener">
+      <span class="lbl">Google Naptár</span> <span class="arw">↗</span>
     </a>
     <a class="btn" id="outlook" target="_blank" rel="noopener">
-      Outlook.com <span class="arw">↗</span>
+      <span class="lbl">Outlook</span> <span class="arw">↗</span>
     </a>
-    <a class="btn" id="o365" target="_blank" rel="noopener">
-      Outlook (munkahelyi fiók) <span class="arw">↗</span>
+    <a class="btn" id="ics" href="step-aeropik-2026-09-12.ics" download>
+      <span class="lbl">Apple Naptár és egyéb (.ics)</span> <span class="arw">↓</span>
     </a>
+    <p class="hint" id="icsHint"></p>
   </div>
 
-  <p class="note">Az emlékeztetők (3 nappal, 1 nappal és 1 órával előtte) a telefonos naptár verzióban jönnek automatikusan. A Google és Outlook webes linkeknél a saját alapértelmezett emlékeztetőd marad érvényben.</p>
+  <p class="note">A Google és az Outlook gomb egyből megnyitja a naptáradat a kitöltött eseménnyel, ott a saját alapértelmezett emlékeztetőd lesz érvényben. Ha a beállított három emlékeztetőt is szeretnéd (3 nappal, 1 nappal és 1 órával előtte), akkor válaszd az .ics letöltést.</p>
 
   <footer>Dancefloor Szeged Tánciskola</footer>
 </div>
@@ -176,8 +178,9 @@ const EVENT = {
 
 const compact = iso => iso.replace(/[-:]/g,"").replace(".000","");
 const q = obj => Object.entries(obj).map(([k,v]) => k+"="+encodeURIComponent(v)).join("&");
+const $ = id => document.getElementById(id);
 
-document.getElementById("gcal").href =
+$("gcal").href =
   "https://calendar.google.com/calendar/render?action=TEMPLATE&" + q({
     text: EVENT.title,
     dates: compact(EVENT.startUTC) + "/" + compact(EVENT.endUTC),
@@ -191,28 +194,42 @@ const outlookParams = {
   subject:EVENT.title, startdt:EVENT.startUTC, enddt:EVENT.endUTC,
   body:EVENT.details, location:EVENT.location
 };
-document.getElementById("outlook").href =
-  "https://outlook.live.com/calendar/0/deeplink/compose?" + q(outlookParams);
-document.getElementById("o365").href =
-  "https://outlook.office.com/calendar/0/deeplink/compose?" + q(outlookParams);
+$("outlook").href = "https://outlook.live.com/calendar/0/deeplink/compose?" + q(outlookParams);
 
-/* in-app böngésző felismerése (Messenger, Facebook, Instagram) */
-const ua = navigator.userAgent || "";
-if (/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|MicroMessenger/i.test(ua)) {
-  const ios = /iPhone|iPad|iPod/i.test(ua);
-  document.getElementById("how").textContent = ios
-    ? "Koppints a jobb alsó sarokban a ••• gombra, majd a „Megnyitás Safariban” lehetőségre."
-    : "Koppints a jobb felső sarokban a ⋮ gombra, majd a „Megnyitás böngészőben” lehetőségre.";
-  document.getElementById("inapp").classList.add("show");
-}
-document.getElementById("copy").addEventListener("click", async e => {
-  try {
-    await navigator.clipboard.writeText(location.href);
-    e.target.textContent = "Link kimásolva";
-  } catch {
-    e.target.textContent = location.href;
+const ua      = navigator.userAgent || "";
+const android = /Android/i.test(ua);
+const ios     = /iPhone|iPad|iPod/i.test(ua);
+const inApp   = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|MicroMessenger/i.test(ua);
+
+/* --- platformfüggő súgó az .ics gombhoz --- */
+$("icsHint").classList.add("show");
+$("icsHint").textContent = ios
+  ? "Ebben van benne mind a három emlékeztető. iPhone-on egyből megnyílik a Naptár."
+  : android
+    ? "Ebben van benne mind a három emlékeztető. Androidon előbb letöltődik, utána koppints a letöltött fájlra."
+    : "Ebben van benne mind a három emlékeztető. Apple Naptárhoz és asztali naptárprogramokhoz.";
+
+/* --- kilépés a Messenger beépített böngészőjéből --- */
+if (inApp) {
+  const btn = $("openExt");
+  if (android) {
+    const bare = location.href.replace(/^https?:\/\//, "");
+    btn.href = "intent://" + bare +
+      "#Intent;scheme=https;action=android.intent.action.VIEW;" +
+      "category=android.intent.category.BROWSABLE;" +
+      "S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+    $("how").textContent =
+      "Ha a gomb nem lép ki, koppints a jobb felső ⋮ menüre, majd a „Megnyitás böngészőben” lehetőségre.";
+  } else if (ios) {
+    btn.href = "x-safari-" + location.href;
+    $("how").textContent =
+      "Ha a gomb nem lép ki, koppints a jobb alsó ••• menüre, majd a „Megnyitás Safariban” lehetőségre.";
+  } else {
+    btn.style.display = "none";
+    $("how").textContent = "Nyisd meg ezt a címet a telefonod böngészőjében.";
   }
-});
+  $("inapp").classList.add("show");
+}
 
 /* beat strip */
 const beat = document.querySelector(".beat");
