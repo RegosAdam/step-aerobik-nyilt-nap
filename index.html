@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step Aeropik Óra – naptárba</title>
+<meta name="theme-color" content="#0C0A08">
+<meta property="og:title" content="Step Aeropik Óra – DanceFloor Nyílt Nap">
+<meta property="og:description" content="Szeptember 12., szombat 15:40. Tedd be a naptáradba egy koppintással.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0C0A08;
+    --card:#17130F;
+    --gold:#F7C520;
+    --gold-deep:#B98A06;
+    --white:#FFFFFF;
+    --dim:rgba(255,255,255,.58);
+    --line:rgba(247,197,32,.20);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:"Instrument Sans",system-ui,sans-serif;
+    font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+
+  /* ---- beat strip ---- */
+  .beat{display:flex;gap:5px;align-items:flex-end;height:34px;margin-bottom:26px}
+  .beat i{
+    display:block;width:4px;background:var(--gold);border-radius:2px;
+    height:8px;opacity:.3;transform-origin:bottom;
+    animation:pulse 1.9s cubic-bezier(.4,0,.2,1) infinite;
+  }
+  .beat i:nth-child(4n+1){height:26px;opacity:1}
+  .beat i:nth-child(2n){background:var(--gold-deep)}
+  @keyframes pulse{0%,100%{transform:scaleY(.55)}45%{transform:scaleY(1)}}
+  @media (prefers-reduced-motion:reduce){.beat i{animation:none}}
+
+  .eyebrow{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:600;color:var(--gold);margin:0 0 14px
+  }
+  h1{
+    font-family:"Bricolage Grotesque",system-ui,sans-serif;
+    font-weight:800;font-size:clamp(34px,9vw,52px);line-height:.98;
+    letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance;color:var(--white);
+  }
+
+  .facts{border-top:1px solid var(--line);margin:0 0 30px}
+  .fact{
+    display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .fact dt{
+    flex:0 0 76px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin:0;
+  }
+  .fact dd{margin:0;font-weight:500}
+  .fact dd small{display:block;font-weight:400;color:var(--dim);font-size:14px}
+  .clock{
+    font-family:"Bricolage Grotesque",system-ui,sans-serif;
+    font-weight:800;font-size:22px;letter-spacing:-.02em;
+  }
+  a{color:var(--gold)}
+
+  .prompt{font-size:15px;color:var(--dim);margin:0 0 14px}
+
+  .btns{display:grid;gap:10px}
+  .btn{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:17px 20px;border-radius:14px;text-decoration:none;
+    background:var(--card);color:var(--white);border:1px solid rgba(255,255,255,.14);
+    font-weight:600;font-size:16px;
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  .btn span.arw{color:var(--gold);font-size:18px;line-height:1}
+  .btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .btn.primary{background:var(--gold);color:#000;border-color:var(--gold)}
+  .btn.primary span.arw{color:#000}
+  .btn.primary:hover{background:#FFD84D;border-color:#FFD84D}
+
+  /* ---- in-app browser warning ---- */
+  .inapp{display:none;margin:0 0 22px;padding:16px 18px;border-radius:12px;
+    background:var(--card);border-left:5px solid var(--gold);
+    color:var(--white);font-size:15px;line-height:1.45}
+  .inapp.show{display:block}
+  .inapp b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;
+    font-weight:800;font-size:17px;margin-bottom:6px;color:var(--gold)}
+  .inapp .how{margin:10px 0 0;color:var(--dim);font-size:14px}
+  .copy{margin-top:12px;width:100%;padding:13px;border-radius:11px;border:0;
+    background:var(--gold);color:#000;font-family:inherit;font-weight:600;
+    font-size:15px;cursor:pointer}
+  .copy:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+
+  .note{
+    margin-top:26px;padding:15px 17px;background:var(--card);border-radius:12px;
+    font-size:14px;line-height:1.45;color:var(--dim);
+  }
+  footer{margin-top:34px;font-size:13px;color:rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="beat" aria-hidden="true"></div>
+
+  <p class="eyebrow">DanceFloor Szeged · Nyílt nap</p>
+  <h1>Step Aeropik Óra</h1>
+
+  <dl class="facts">
+    <div class="fact">
+      <dt>Mikor</dt>
+      <dd><span class="clock">15:40 – 16:20</span><small>2026. szeptember 12., szombat</small></dd>
+    </div>
+    <div class="fact">
+      <dt>Hol</dt>
+      <dd>Dancefloor Szeged Tánciskola<small>Felső Tisza-Part 10, Szeged 6721</small></dd>
+    </div>
+    <div class="fact">
+      <dt>Részletek</dt>
+      <dd><a href="https://fb.me/e/7GBhGuoQs">Esemény a Facebookon</a></dd>
+    </div>
+  </dl>
+
+  <div class="inapp" id="inapp">
+    <b>Nyisd meg böngészőben</b>
+    A Messengerbe épített böngésző nem tudja átadni az eseményt a naptárnak.
+    <p class="how" id="how"></p>
+    <button class="copy" id="copy" type="button">Link másolása</button>
+  </div>
+
+  <p class="prompt">Válaszd ki, hova kerüljön:</p>
+
+  <div class="btns">
+    <a class="btn primary" id="ics" href="step-aeropik-2026-09-12.ics" download>
+      Telefon naptára (iPhone / Android) <span class="arw">↓</span>
+    </a>
+    <a class="btn" id="gcal" target="_blank" rel="noopener">
+      Google Naptár <span class="arw">↗</span>
+    </a>
+    <a class="btn" id="outlook" target="_blank" rel="noopener">
+      Outlook.com <span class="arw">↗</span>
+    </a>
+    <a class="btn" id="o365" target="_blank" rel="noopener">
+      Outlook (munkahelyi fiók) <span class="arw">↗</span>
+    </a>
+  </div>
+
+  <p class="note">Az emlékeztetők (3 nappal, 1 nappal és 1 órával előtte) a telefonos naptár verzióban jönnek automatikusan. A Google és Outlook webes linkeknél a saját alapértelmezett emlékeztetőd marad érvényben.</p>
+
+  <footer>Dancefloor Szeged Tánciskola</footer>
+</div>
+
+<script>
+/* ---------------------------------------------------------------
+   Egy helyen szerkeszthető esemény-adatok. Új eseményhez csak ezt
+   kell átírni, a linkek automatikusan generálódnak.
+   Az időpontokat UTC-ben add meg (nyáron CEST = helyi idő - 2 óra,
+   télen CET = helyi idő - 1 óra).
+----------------------------------------------------------------*/
+const EVENT = {
+  title:    "Step Aeropik Óra - DanceFloor Nyílt Nap",
+  details:  "Az esemény részleteit itt találod: https://fb.me/e/7GBhGuoQs",
+  location: "Dancefloor Szeged Tánciskola, Felső Tisza-Part 10, Szeged 6721",
+  startUTC: "2026-09-12T13:40:00Z",
+  endUTC:   "2026-09-12T14:20:00Z"
+};
+
+const compact = iso => iso.replace(/[-:]/g,"").replace(".000","");
+const q = obj => Object.entries(obj).map(([k,v]) => k+"="+encodeURIComponent(v)).join("&");
+
+document.getElementById("gcal").href =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE&" + q({
+    text: EVENT.title,
+    dates: compact(EVENT.startUTC) + "/" + compact(EVENT.endUTC),
+    details: EVENT.details,
+    location: EVENT.location,
+    ctz: "Europe/Budapest"
+  });
+
+const outlookParams = {
+  path:"/calendar/action/compose", rru:"addevent",
+  subject:EVENT.title, startdt:EVENT.startUTC, enddt:EVENT.endUTC,
+  body:EVENT.details, location:EVENT.location
+};
+document.getElementById("outlook").href =
+  "https://outlook.live.com/calendar/0/deeplink/compose?" + q(outlookParams);
+document.getElementById("o365").href =
+  "https://outlook.office.com/calendar/0/deeplink/compose?" + q(outlookParams);
+
+/* in-app böngésző felismerése (Messenger, Facebook, Instagram) */
+const ua = navigator.userAgent || "";
+if (/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|MicroMessenger/i.test(ua)) {
+  const ios = /iPhone|iPad|iPod/i.test(ua);
+  document.getElementById("how").textContent = ios
+    ? "Koppints a jobb alsó sarokban a ••• gombra, majd a „Megnyitás Safariban” lehetőségre."
+    : "Koppints a jobb felső sarokban a ⋮ gombra, majd a „Megnyitás böngészőben” lehetőségre.";
+  document.getElementById("inapp").classList.add("show");
+}
+document.getElementById("copy").addEventListener("click", async e => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    e.target.textContent = "Link kimásolva";
+  } catch {
+    e.target.textContent = location.href;
+  }
+});
+
+/* beat strip */
+const beat = document.querySelector(".beat");
+for (let i = 0; i < 40; i++) {
+  const t = document.createElement("i");
+  t.style.animationDelay = (i * 0.045).toFixed(2) + "s";
+  beat.appendChild(t);
+}
+</script>
+</body>
+</html>
